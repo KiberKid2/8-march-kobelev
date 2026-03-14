@@ -1,0 +1,213 @@
+:root {
+    --primary-color: #ff8fa3;
+    --secondary-color: #ffccd5;
+    --text-color: #594a4e;
+    --bg-gradient: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+    --card-bg: rgba(255, 255, 255, 0.95);
+    --font-main: 'Nunito', sans-serif;
+    --font-cursive: 'Great Vibes', cursive;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: var(--font-main);
+    background: #ffdde1; /* Fallback */
+    background: linear-gradient(to top, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: var(--text-color);
+    overflow-x: hidden;
+}
+
+/* Контейнер для падающих лепестков */
+#petals-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.petal {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.6);
+    border-radius: 100% 0 100% 0;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% { transform: translate(0, -10vh) rotate(0deg); opacity: 1; }
+    100% { transform: translate(100px, 110vh) rotate(360deg); opacity: 0; }
+}
+
+/* Основная карточка */
+.container {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 500px;
+    perspective: 1000px;
+}
+
+.card {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    backdrop-filter: blur(5px);
+    transition: transform 0.5s ease, opacity 0.5s ease;
+}
+
+/* Форма */
+h1 {
+    font-family: var(--font-cursive);
+    color: var(--primary-color);
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    margin-bottom: 2rem;
+    color: #888;
+}
+
+.form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+}
+
+input, select {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid var(--secondary-color);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    box-sizing: border-box; /* Важно для отступов */
+    transition: border-color 0.3s;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+}
+
+/* Кнопки */
+button {
+    cursor: pointer;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 50px;
+    font-size: 1.1rem;
+    font-weight: bold;
+    transition: transform 0.2s, box-shadow 0.2s;
+    width: 100%;
+}
+
+.btn-spring {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(255, 143, 163, 0.4);
+}
+
+.btn-spring:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 143, 163, 0.6);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--text-color);
+    margin-top: 10px;
+}
+
+/* Открытка */
+.hidden {
+    display: none;
+}
+
+.card-header {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
+}
+
+#card-title {
+    font-family: var(--font-cursive);
+    font-size: 3.5rem;
+    margin: 0;
+    color: var(--primary-color);
+}
+
+.flower-icon {
+    font-size: 2rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+.card-body {
+    font-size: 1.2rem;
+    line-height: 1.6;
+    margin-bottom: 30px;
+    color: #444;
+    background: #fff0f3;
+    padding: 20px;
+    border-radius: 15px;
+    border: 1px dashed var(--primary-color);
+}
+
+.card-footer {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+.highlight {
+    color: var(--primary-color);
+    font-weight: bold;
+}
+
+.actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.actions button {
+    width: auto;
+    flex: 1;
+}
+
+/* Адаптив для печати */
+@media print {
+    body {
+        background: white;
+        color: black;
+    }
+    #petals-container, .actions, #input-screen {
+        display: none;
+    }
+    .card {
+        box-shadow: none;
+        border: 1px solid #ccc;
+    }
+}
