@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>С 8 Марта! Весеннее поздравление</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Подключаем красивые шрифты -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- Фон с падающими лепестками -->
+    <div id="petals-container"></div>
+
+    <div class="container">
+        
+        <!-- Экран 1: Форма ввода -->
+        <div id="input-screen" class="card">
+            <h1>🌷 Создай открытку</h1>
+            <p class="subtitle">Сделай этот день особенным для близких</p>
+            
+            <form id="greeting-form">
+                <div class="form-group">
+                    <label for="sender-name">Твое имя:</label>
+                    <input type="text" id="sender-name" placeholder="Например, Саша" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipient-role">Кому открытка?</label>
+                    <select id="recipient-role">
+                        <option value="mom">Маме</option>
+                        <option value="grandma">Бабушке</option>
+                        <option value="sister">Сестре</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="recipient-name">Имя получателя (необязательно):</label>
+                    <input type="text" id="recipient-name" placeholder="Например, Любимая Мама">
+                </div>
+
+                <button type="submit" class="btn-spring">Создать поздравление ✨</button>
+            </form>
+        </div>
+
+        <!-- Экран 2: Готовая открытка (скрыт по умолчанию) -->
+        <div id="card-screen" class="card hidden">
+            <div class="card-header">
+                <span class="flower-icon">🌸</span>
+                <h2 id="card-title">С 8 Марта!</h2>
+                <span class="flower-icon">🌸</span>
+            </div>
+            
+            <div class="card-body">
+                <p id="greeting-text">Здесь будет твое поздравление...</p>
+            </div>
+
+            <div class="card-footer">
+                <p>С любовью, <span id="sender-display" class="highlight"></span></p>
+            </div>
+
+            <div class="actions">
+                <button onclick="location.reload()" class="btn-secondary">Создать еще одну</button>
+                <button onclick="window.print()" class="btn-spring">Распечатать / PDF</button>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
